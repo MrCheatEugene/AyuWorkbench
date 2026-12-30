@@ -1,0 +1,6 @@
+/backup/
+/build/
+/dist/*
+!/dist/release/
+__pycache__/
+*.pyc

@@ -1,0 +1,10 @@
+EXPORTS
+wbRegister
+wbSettings
+wbPopup
+wbActivate
+wbEnabled
+wbCheck
+wbRepeat
+wbOffer
+wbQuoteSettings
