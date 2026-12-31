@@ -59,6 +59,8 @@
 #include "api/api_transcribes.h"
 #include "apiwrap.h"
 #include <QTextDocument>
+#include <QTextBlockFormat>
+#include <QDateTime>
 #include <QAbstractTextDocumentLayout>
 #include <QFontDatabase>
 #include <QImageReader>
@@ -76,7 +78,6 @@ using Field=Ui::InputField;
 using Callback=int(*)(const char*,char*,int);
 extern "C" void *wbImports[];
 bool BindDesktop();
-bool ShareQuote(HWND owner,const wchar_t *path) noexcept;
 namespace {
 QString q(const S &s) { return QString::fromUtf8(s.data(),qsizetype(s.size())); }
 S str(const QString &s) { return s.toStdString(); }
@@ -438,20 +439,15 @@ void attachModernMenu(Ui::PopupMenu *menu){
         const auto id=item->fullId();
         auto chosen=self->snapshot(item);
         std::lock_guard guard(lock);
-        std::unique_ptr<Ui::PopupMenu> extra;
         for(auto &[key,t]:tools){
             if(!offer(&t,item))continue;
-            auto main=key=="quote"||key=="message_info";
-            if(!main&&!extra)extra=std::make_unique<Ui::PopupMenu>(menu,menu->st());
-            auto target=main?menu:extra.get();
-            target->addAction(q(t.menu),[chat=QPointer<Chat>(self),key=S(key),id,selection=key=="quote"?chosen:Chat::Selection{}]{
+            menu->addAction(q(t.menu),[chat=QPointer<Chat>(self),key=S(key),id,selection=key=="quote"?chosen:Chat::Selection{}]{
                 if(!chat||!chat->root->isVisible())return;
                 auto h=chat->history();
                 if(!h||h->peer->id!=id.peer||!h->session().data().message(id))return;
                 chat->invoke(key,"message",id.msg.bare,{},{},&selection);
             });
         }
-        if(extra)menu->addAction(q("AyuWorkbench"),std::move(extra));
         return;
     }
 }
@@ -524,6 +520,7 @@ Ui::EventState eventHook(Ui::RpWidget *w,QEvent *e){
 #include "quote_render.inc"
 #include "quote_ui.inc"
 #include "dispatch.inc"
+#include "tiktokframe.inc"
 #include "paint.inc"
 } // namespace
 #ifdef WB_PROBE

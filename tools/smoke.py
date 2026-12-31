@@ -111,7 +111,7 @@ def internalSetup():
                 shutil.copyfile(path,root/"build"/path.name)
             lines=output.read_text("utf-8").splitlines()
             print("UI probe",lines)
-            assert lines[:3]==["starting","field 1","120"] and lines[4:11]==["9","Привѣтъ","Telegram","card 1","images 900 1024","77764","300"]
+            assert lines[:3]==["starting","field 1","120"] and lines[4:11]==["9","Привѣтъ","Telegram","card 1","images 900 1154","77764","300"]
             currency=lines[11]
             assert currency.startswith("10 USD = ") and currency.endswith(" RUB")
             assert lines[12:17]==["invalid 1","bad amount 1","bad base 1","nya 1","vignette 1"]

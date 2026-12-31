@@ -91,7 +91,7 @@ const std::vector<Option> options={
     {7,"filter_contrast_factor","Контраст",Number,"2.0",0,5},
     {7,"attach_label_file","Подпись файла",String,"[{name}.{ext} · {size}]"},
     {7,"attach_label_none","Прочие вложения",String,"[вложение]"},
-    {8,"after_gen_action","После создания",Choice,"0",0,6,{"Предпросмотр","Фото","Файл PNG","Стикер WebP","В буфер","Сохранить","Поделиться"}},
+    {8,"after_gen_action","После создания",Choice,"1",0,5,{"Предпросмотр","Фото","Файл PNG","Стикер WebP","В буфер","Сохранить"}},
     {8,"preview_hide_comment","Скрыть подпись",Toggle,"0"},
     {8,"show_quote_context_menu","Пункт в меню",Toggle,"1"},
     {8,"fake_name_separator","Разделитель автора",String,"|"},
@@ -180,6 +180,14 @@ Config &config(){
         return value;
     }();
     return prefs;
+}
+void persist(const Config &prefs){
+    auto path=folder();
+    fs::create_directories(path);
+    prefs.save(path/L"preferences.tmp");
+    if(!MoveFileExW((path/L"preferences.tmp").c_str(),(path/L"preferences.json").c_str(),MOVEFILE_REPLACE_EXISTING))
+        throw std::runtime_error("save");
+    config()=prefs;
 }
 S canonical(const S &token){
     auto lower=str(q(token).toLower());

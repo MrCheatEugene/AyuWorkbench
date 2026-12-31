@@ -1,352 +1,353 @@
 [
-  {
-    "id": "calculator",
-    "source": "calc.plugin",
-    "name": "Калькулятор",
-    "commands": [
-      ".calc"
-    ],
-    "help": "Введите .calc (25+15)*3 и нажмите = или Enter. Для выражения без команды нажмите Tab.",
-    "menu": "",
-    "field": "Вычислить"
-  },
-  {
-    "id": "currency",
-    "source": "currency.plugin",
-    "name": "Курсы валют",
-    "commands": [
-      ".cr"
-    ],
-    "help": "Пример .cr 10 USD RUB. Курсы open.er-api.com. Передаётся только код валюты.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "trade",
-    "source": "crypto_tool.plugin",
-    "name": "Курсы криптовалют",
-    "commands": [
-      ".ccr",
-      ".ccl",
-      ".pnl"
-    ],
-    "help": "Курс .ccr btc, обмен .ccl 2 eth usd, результат сделки .pnl 100 120 2 1. Котировки CoinGecko.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "mentions",
-    "source": "group_mentions.plugin",
-    "name": "Группы упоминаний",
-    "commands": [
-      ".group",
-      ".tag"
-    ],
-    "help": "Создайте .group team @alice @bob, затем .tag team Всем привет. Список — .group, удаление — .group del team.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "phrase",
-    "source": "phrasestyle.plugin",
-    "name": "Случайная фраза",
-    "commands": [
-      ".phrase",
-      ".phrases"
-    ],
-    "help": "Список — .phrases Первая | Вторая. Добавить — .phrase Текст. Автоматически до смены чата — .phrase on или off.",
-    "menu": "",
-    "field": "Добавить фразу"
-  },
-  {
-    "id": "cyrillic",
-    "source": "shrift.plugin",
-    "name": "Старая орфография",
-    "commands": [
-      ".shrift"
-    ],
-    "help": "Введите .shrift Привет или выделите текст в поле ввода.",
-    "menu": "",
-    "field": "Старая орфография"
-  },
-  {
-    "id": "typing",
-    "source": "Text_modes.plugin",
-    "name": "Заикание",
-    "commands": [
-      ".stutter"
-    ],
-    "help": "Введите .stutter 50 Текст. Число задаёт процент слов. Автоматически до смены чата — .stutter on или off.",
-    "menu": "",
-    "field": "Добавить заикание"
-  },
-  {
-    "id": "playful",
-    "source": "nyastyle.plugin",
-    "name": "Ня-стиль",
-    "commands": [
-      ".nya"
-    ],
-    "help": "Введите .nya Привет или примените к выделению. Автоматически до смены чата — .nya on или off.",
-    "menu": "",
-    "field": "Смягчить тон"
-  },
-  {
-    "id": "notes",
-    "source": "vere_vka_notes.plugin",
-    "name": "Мои заметки",
-    "commands": [
-      ".note"
-    ],
-    "help": "В главном поле чата Enter сохраняет .note текст локально. Список — .note, удаление — .note del 2. Можно сохранить из меню сообщения.",
-    "menu": "В заметки",
-    "field": "Мои заметки"
-  },
-  {
-    "id": "link_guard",
-    "source": "link_guard.plugin",
-    "name": "Проверка ссылок",
-    "commands": [
-      ".guard"
-    ],
-    "help": "Первый щелчок по HTTP-ссылке показывает домен, повторный в течение 12 с открывает исходную ссылку. В поле ввода убирает метки слежения.",
-    "menu": "Проверить ссылки",
-    "field": "Очистить ссылки"
-  },
-  {
-    "id": "telegram_links",
-    "source": "search_plus.plugin",
-    "name": "Открыть в Telegram",
-    "commands": [
-      ".tg"
-    ],
-    "help": "Введите .tg @username, ссылку t.me, телефон с + или числовой ID.",
-    "menu": "",
-    "field": "Открыть профиль"
-  },
-  {
-    "id": "message_info",
-    "source": "msg_info_plugin.plugin",
-    "name": "Информация о сообщении",
-    "commands": [
-      ".info"
-    ],
-    "help": "Меню сообщения или .info в ответе. Автор, чат, время, ID, просмотры и реакции.",
-    "menu": "Данные сообщения",
-    "field": ""
-  },
-  {
-    "id": "collapse",
-    "source": "SpamCollapse.plugin",
-    "name": "Повторы",
-    "commands": [
-      ".collapse"
-    ],
-    "help": "Скрывает соседние повторы текста. Команда .collapse переключает фильтр. Для обновления старых сообщений переоткройте чат.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "search",
-    "source": "advanced_search.plugin",
-    "name": "Поиск по истории",
-    "commands": [
-      ".find"
-    ],
-    "help": "Ищет в загруженной истории. Пример .find релиз -черновик from:alice after:2026-01-01 type:file. Двойной щелчок открывает сообщение.",
-    "menu": "Похожие сообщения",
-    "field": ""
-  },
-  {
-    "id": "documents",
-    "source": "doc_viewer.plugin",
-    "name": "Просмотр документов",
-    "commands": [
-      ".doc"
-    ],
-    "help": "Выберите загруженный текстовый файл в меню сообщения или ответьте .doc. Поддерживаются текст, код, JSON, CSV и Markdown.",
-    "menu": "Читать документ",
-    "field": ""
-  },
-  {
-    "id": "inbox",
-    "source": "notification_center.plugin",
-    "name": "Ответы и упоминания",
-    "commands": [
-      ".inbox"
-    ],
-    "help": "Команда .inbox показывает ответы и упоминания в этом чате и новые из других чатов аккаунта. Двойной щелчок открывает сообщение.",
-    "menu": "",
-    "field": "Ответы и упоминания"
-  },
-  {
-    "id": "wide",
-    "source": "Wide Posts.plugin",
-    "name": "Широкие посты",
-    "commands": [
-      ".wide"
-    ],
-    "help": "Переключает встроенную настройку ширины текстовых сообщений AyuGram для всех чатов. Переоткройте чат после изменения.",
-    "menu": "Изменить ширину постов",
-    "field": ""
-  },
-  {
-    "id": "gold",
-    "source": "tiktokframe.plugin",
-    "name": "Золотой комментарий",
-    "commands": [
-      ".f",
-      ".f2",
-      ".f3",
-      ".f4"
-    ],
-    "help": "Ответьте .f или .f2–.f4 для нескольких сообщений. Изображение откроется в штатном подтверждении отправки.",
-    "menu": "В золотую рамку",
-    "field": ""
-  },
-  {
-    "id": "reactions",
-    "source": "reactions_total.plugin",
-    "name": "Сумма реакций",
-    "commands": [
-      ".reactions"
-    ],
-    "help": "Итог рядом с сообщением. Выберите сообщение или ответьте .reactions для разбивки.",
-    "menu": "Сводка реакций",
-    "field": ""
-  },
-  {
-    "id": "streak",
-    "source": "chat_streaks_v1_2_1.plugin",
-    "name": "Дни общения",
-    "commands": [
-      ".streak"
-    ],
-    "help": "Команда .streak считает дни взаимного общения в загруженной истории текущего чата.",
-    "menu": "",
-    "field": "Дни общения"
-  },
-  {
-    "id": "wiki",
-    "source": "vik_command.plugin",
-    "name": "Википедия",
-    "commands": [
-      ".vik"
-    ],
-    "help": "Введите .vik Санкт-Петербург. Тема передаётся русской Википедии. Выдержка и ссылка появятся в черновике.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "vignette",
-    "source": "visual_ecstasy.plugin",
-    "name": "Виньетка",
-    "commands": [
-      ".vignette"
-    ],
-    "help": "Затемнение краёв ленты. Интенсивность задаётся командой .vignette 0–180.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "halo",
-    "source": "Original",
-    "name": "Контур сообщения",
-    "commands": [
-      ".halo"
-    ],
-    "help": "Подсвечивает границы сообщения под мышью. Переключение — .halo.",
-    "menu": "",
-    "field": ""
-  },
-  {
-    "id": "frame",
-    "source": "Original",
-    "name": "Рамка снимка",
-    "commands": [
-      ".frame"
-    ],
-    "help": "Скопируйте изображение и введите .frame Подпись. Откроется предпросмотр вложения.",
-    "menu": "",
-    "field": "Снимок в рамке"
-  },
-  {
-    "id": "quote",
-    "source": "ChatExport_2026-11-06/files/quotify_plus.plugin",
-    "name": "Quotify+",
-    "commands": [
-      ".quote",
-      ".quote2",
-      ".quote3",
-      ".q",
-      ".qb",
-      ".qa",
-      ".qm",
-      ".fq",
-      ".fqb",
-      ".fqa",
-      ".fqm",
-      ".qset",
-      ".qstats"
-    ],
-    "help": "Ответьте .quote или .q [автор]. Свой текст — .fq текст | автор. .qb / .qa / .qm подставляют свой фон / аватар / оба. Настройки — .qset, статистика — .qstats.",
-    "menu": "Создать цитату",
-    "field": ""
-  },
-  {
-    "id": "redact",
-    "source": "Original",
-    "name": "Скрыть контакты",
-    "commands": [
-      ".redact"
-    ],
-    "help": "Заменяет телефоны, адреса почты и имена пользователей в черновике или выделении.",
-    "menu": "",
-    "field": "Скрыть контакты"
-  },
-  {
-    "id": "plain",
-    "source": "Original",
-    "name": "Без форматирования",
-    "commands": [
-      ".plain"
-    ],
-    "help": "Удаляет разметку и форматирование из текста в поле ввода.",
-    "menu": "",
-    "field": "Убрать разметку"
-  },
-  {
-    "id": "palette",
-    "source": "Original",
-    "name": "Палитра",
-    "commands": [
-      ".palette"
-    ],
-    "help": "Введите .palette #20D8BA #152236 или выберите сообщение с HEX-цветами. Откроется предпросмотр палитры.",
-    "menu": "Показать палитру",
-    "field": "Показать палитру"
-  },
-  {
-    "id": "timestamp",
-    "source": "Original",
-    "name": "Unix-время",
-    "commands": [
-      ".ts",
-      ".unix"
-    ],
-    "help": "Введите .ts 1735689600, .unix 2025-01-01T00:00:00Z или выделите метку в черновике. Используется местное время.",
-    "menu": "Преобразовать время",
-    "field": "Преобразовать время"
-  },
-  {
-    "id": "compare",
-    "source": "Original",
-    "name": "Сравнение текста",
-    "commands": [
-      ".diff"
-    ],
-    "help": "Ответьте .diff Новый текст или сравните сообщение с тем, на которое оно отвечает. Можно разделить два текста строкой --- .",
-    "menu": "Сравнить с исходным",
-    "field": ""
-  }
+ {
+  "id": "calculator",
+  "source": "calc.plugin",
+  "name": "Калькулятор",
+  "commands": [
+   ".calc"
+  ],
+  "help": "Введите .calc (25+15)*3 и нажмите = или Enter. Для выражения без команды нажмите Tab.",
+  "menu": "",
+  "field": "Вычислить"
+ },
+ {
+  "id": "currency",
+  "source": "currency.plugin",
+  "name": "Курсы валют",
+  "commands": [
+   ".cr"
+  ],
+  "help": "Пример .cr 10 USD RUB. Курсы open.er-api.com. Передаётся только код валюты.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "trade",
+  "source": "crypto_tool.plugin",
+  "name": "Курсы криптовалют",
+  "commands": [
+   ".ccr",
+   ".ccl",
+   ".pnl"
+  ],
+  "help": "Курс .ccr btc, обмен .ccl 2 eth usd, результат сделки .pnl 100 120 2 1. Котировки CoinGecko.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "mentions",
+  "source": "group_mentions.plugin",
+  "name": "Группы упоминаний",
+  "commands": [
+   ".group",
+   ".tag"
+  ],
+  "help": "Создайте .group team @alice @bob, затем .tag team Всем привет. Список — .group, удаление — .group del team.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "phrase",
+  "source": "phrasestyle.plugin",
+  "name": "Случайная фраза",
+  "commands": [
+   ".phrase",
+   ".phrases"
+  ],
+  "help": "Список — .phrases Первая | Вторая. Добавить — .phrase Текст. Автоматически до смены чата — .phrase on или off.",
+  "menu": "",
+  "field": "Добавить фразу"
+ },
+ {
+  "id": "cyrillic",
+  "source": "shrift.plugin",
+  "name": "Старая орфография",
+  "commands": [
+   ".shrift"
+  ],
+  "help": "Введите .shrift Привет или выделите текст в поле ввода.",
+  "menu": "",
+  "field": "Старая орфография"
+ },
+ {
+  "id": "typing",
+  "source": "Text_modes.plugin",
+  "name": "Заикание",
+  "commands": [
+   ".stutter"
+  ],
+  "help": "Введите .stutter 50 Текст. Число задаёт процент слов. Автоматически до смены чата — .stutter on или off.",
+  "menu": "",
+  "field": "Добавить заикание"
+ },
+ {
+  "id": "playful",
+  "source": "nyastyle.plugin",
+  "name": "Ня-стиль",
+  "commands": [
+   ".nya"
+  ],
+  "help": "Введите .nya Привет или примените к выделению. Автоматически до смены чата — .nya on или off.",
+  "menu": "",
+  "field": "Смягчить тон"
+ },
+ {
+  "id": "notes",
+  "source": "vere_vka_notes.plugin",
+  "name": "Мои заметки",
+  "commands": [
+   ".note"
+  ],
+  "help": "В главном поле чата Enter сохраняет .note текст локально. Список — .note, удаление — .note del 2. Можно сохранить из меню сообщения.",
+  "menu": "В заметки",
+  "field": "Мои заметки"
+ },
+ {
+  "id": "link_guard",
+  "source": "link_guard.plugin",
+  "name": "Проверка ссылок",
+  "commands": [
+   ".guard"
+  ],
+  "help": "Первый щелчок по HTTP-ссылке показывает домен, повторный в течение 12 с открывает исходную ссылку. В поле ввода убирает метки слежения.",
+  "menu": "Проверить ссылки",
+  "field": "Очистить ссылки"
+ },
+ {
+  "id": "telegram_links",
+  "source": "search_plus.plugin",
+  "name": "Открыть в Telegram",
+  "commands": [
+   ".tg"
+  ],
+  "help": "Введите .tg @username, ссылку t.me, телефон с + или числовой ID.",
+  "menu": "",
+  "field": "Открыть профиль"
+ },
+ {
+  "id": "message_info",
+  "source": "msg_info_plugin.plugin",
+  "name": "Информация о сообщении",
+  "commands": [
+   ".info"
+  ],
+  "help": "Меню сообщения или .info в ответе. Автор, чат, время, ID, просмотры и реакции.",
+  "menu": "Данные сообщения",
+  "field": ""
+ },
+ {
+  "id": "collapse",
+  "source": "SpamCollapse.plugin",
+  "name": "Повторы",
+  "commands": [
+   ".collapse"
+  ],
+  "help": "Скрывает соседние повторы текста. Команда .collapse переключает фильтр. Для обновления старых сообщений переоткройте чат.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "search",
+  "source": "advanced_search.plugin",
+  "name": "Поиск по истории",
+  "commands": [
+   ".find"
+  ],
+  "help": "Ищет в загруженной истории. Пример .find релиз -черновик from:alice after:2026-01-01 type:file. Двойной щелчок открывает сообщение.",
+  "menu": "Похожие сообщения",
+  "field": ""
+ },
+ {
+  "id": "documents",
+  "source": "doc_viewer.plugin",
+  "name": "Просмотр документов",
+  "commands": [
+   ".doc"
+  ],
+  "help": "Выберите загруженный текстовый файл в меню сообщения или ответьте .doc. Поддерживаются текст, код, JSON, CSV и Markdown.",
+  "menu": "Читать документ",
+  "field": ""
+ },
+ {
+  "id": "inbox",
+  "source": "notification_center.plugin",
+  "name": "Ответы и упоминания",
+  "commands": [
+   ".inbox"
+  ],
+  "help": "Команда .inbox показывает ответы и упоминания в этом чате и новые из других чатов аккаунта. Двойной щелчок открывает сообщение.",
+  "menu": "",
+  "field": "Ответы и упоминания"
+ },
+ {
+  "id": "wide",
+  "source": "Wide Posts.plugin",
+  "name": "Широкие посты",
+  "commands": [
+   ".wide"
+  ],
+  "help": "Переключает встроенную настройку ширины текстовых сообщений AyuGram для всех чатов. Переоткройте чат после изменения.",
+  "menu": "Изменить ширину постов",
+  "field": ""
+ },
+ {
+  "id": "gold",
+  "source": "tiktokframe.plugin",
+  "name": "Золотой комментарий",
+  "commands": [
+   ".f",
+   ".f2",
+   ".f3",
+   ".f4",
+   ".tiktokframe"
+  ],
+  "help": "Ответьте .f или .f2–.f4 для нескольких сообщений. Изображение откроется в штатном подтверждении отправки.",
+  "menu": "В золотую рамку",
+  "field": ""
+ },
+ {
+  "id": "reactions",
+  "source": "reactions_total.plugin",
+  "name": "Сумма реакций",
+  "commands": [
+   ".reactions"
+  ],
+  "help": "Итог рядом с сообщением. Выберите сообщение или ответьте .reactions для разбивки.",
+  "menu": "Сводка реакций",
+  "field": ""
+ },
+ {
+  "id": "streak",
+  "source": "chat_streaks_v1_2_1.plugin",
+  "name": "Дни общения",
+  "commands": [
+   ".streak"
+  ],
+  "help": "Команда .streak считает дни взаимного общения в загруженной истории текущего чата.",
+  "menu": "",
+  "field": "Дни общения"
+ },
+ {
+  "id": "wiki",
+  "source": "vik_command.plugin",
+  "name": "Википедия",
+  "commands": [
+   ".vik"
+  ],
+  "help": "Введите .vik Санкт-Петербург. Тема передаётся русской Википедии. Выдержка и ссылка появятся в черновике.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "vignette",
+  "source": "visual_ecstasy.plugin",
+  "name": "Виньетка",
+  "commands": [
+   ".vignette"
+  ],
+  "help": "Затемнение краёв ленты. Интенсивность задаётся командой .vignette 0–180.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "halo",
+  "source": "Original",
+  "name": "Контур сообщения",
+  "commands": [
+   ".halo"
+  ],
+  "help": "Подсвечивает границы сообщения под мышью. Переключение — .halo.",
+  "menu": "",
+  "field": ""
+ },
+ {
+  "id": "frame",
+  "source": "Original",
+  "name": "Рамка снимка",
+  "commands": [
+   ".frame"
+  ],
+  "help": "Скопируйте изображение и введите .frame Подпись. Откроется предпросмотр вложения.",
+  "menu": "",
+  "field": "Снимок в рамке"
+ },
+ {
+  "id": "quote",
+  "source": "ChatExport_2026-11-06/files/quotify_plus.plugin",
+  "name": "Quotify+",
+  "commands": [
+   ".quote",
+   ".quote2",
+   ".quote3",
+   ".q",
+   ".qb",
+   ".qa",
+   ".qm",
+   ".fq",
+   ".fqb",
+   ".fqa",
+   ".fqm",
+   ".qset",
+   ".qstats"
+  ],
+  "help": "Ответьте .quote или .q [автор]. Свой текст — .fq текст | автор. .qb / .qa / .qm подставляют свой фон / аватар / оба. Настройки — .qset, статистика — .qstats. По умолчанию цитата сразу прикрепляется как фото в штатном окне отправки Telegram.",
+  "menu": "Создать цитату",
+  "field": ""
+ },
+ {
+  "id": "redact",
+  "source": "Original",
+  "name": "Скрыть контакты",
+  "commands": [
+   ".redact"
+  ],
+  "help": "Заменяет телефоны, адреса почты и имена пользователей в черновике или выделении.",
+  "menu": "",
+  "field": "Скрыть контакты"
+ },
+ {
+  "id": "plain",
+  "source": "Original",
+  "name": "Без форматирования",
+  "commands": [
+   ".plain"
+  ],
+  "help": "Удаляет разметку и форматирование из текста в поле ввода.",
+  "menu": "",
+  "field": "Убрать разметку"
+ },
+ {
+  "id": "palette",
+  "source": "Original",
+  "name": "Палитра",
+  "commands": [
+   ".palette"
+  ],
+  "help": "Введите .palette #20D8BA #152236 или выберите сообщение с HEX-цветами. Откроется предпросмотр палитры.",
+  "menu": "Показать палитру",
+  "field": "Показать палитру"
+ },
+ {
+  "id": "timestamp",
+  "source": "Original",
+  "name": "Unix-время",
+  "commands": [
+   ".ts",
+   ".unix"
+  ],
+  "help": "Введите .ts 1735689600, .unix 2025-01-01T00:00:00Z или выделите метку в черновике. Используется местное время.",
+  "menu": "Преобразовать время",
+  "field": "Преобразовать время"
+ },
+ {
+  "id": "compare",
+  "source": "Original",
+  "name": "Сравнение текста",
+  "commands": [
+   ".diff"
+  ],
+  "help": "Ответьте .diff Новый текст или сравните сообщение с тем, на которое оно отвечает. Можно разделить два текста строкой --- .",
+  "menu": "Сравнить с исходным",
+  "field": ""
+ }
 ]

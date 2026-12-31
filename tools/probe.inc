@@ -34,7 +34,8 @@ extern "C" int wbProbe(){
     chat.show("Reading view");
     out<<"card "<<(chat.card->toPlainText()==q("Reading view"))<<std::endl;
     auto palette=renderImage({{"image","palette"},{"colors",J::array({"#232456","#81F3E2"})}});
-    auto gold=renderImage({{"image","gold"},{"items",J::array({{{"author","Test"},{"text","Привет"}}})}});
+    auto gold=renderImage({{"image","gold"},{"items",J::array({{{"author","Анна"},{"text","Привет! Это проверка золотой рамки TikTok с достаточно длинным текстом для переноса на несколько строк."},{"date",1735689600LL}},{{"author","Борис"},{"text","Второй комментарий."},{"date",1735689660LL}}})}});
+    gold.save("M:/ayu/AyuWorkbench/build/gold-test.png","PNG");
     out<<"images "<<palette.width()<<" "<<gold.width()<<std::endl;
     check(".calc 76876+888",Qt::Key_Return);
     check(".calc 100*3 =",Qt::Key_Equal);

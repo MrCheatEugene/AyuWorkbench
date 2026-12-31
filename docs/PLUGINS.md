@@ -21,7 +21,7 @@
 | [Просмотр документов](plugins/documents.md) | `documents` | `wb_documents.dll` / `wb_documents.py` | `.doc` |
 | [Ответы и упоминания](plugins/inbox.md) | `inbox` | `wb_inbox.dll` / `wb_inbox.py` | `.inbox` |
 | [Широкие посты](plugins/wide.md) | `wide` | `wb_wide.dll` / `wb_wide.py` | `.wide` |
-| [Золотой комментарий](plugins/gold.md) | `gold` | `wb_gold.dll` / `wb_gold.py` | `.f` `.f2` `.f3` `.f4` |
+| [Золотой комментарий](plugins/gold.md) | `gold` | `wb_gold.dll` / `wb_gold.py` | `.f` `.f2` `.f3` `.f4` `.tiktokframe` |
 | [Сумма реакций](plugins/reactions.md) | `reactions` | `wb_reactions.dll` / `wb_reactions.py` | `.reactions` |
 | [Дни общения](plugins/streak.md) | `streak` | `wb_streak.dll` / `wb_streak.py` | `.streak` |
 | [Википедия](plugins/wiki.md) | `wiki` | `wb_wiki.dll` / `wb_wiki.py` | `.vik` |

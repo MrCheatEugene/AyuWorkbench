@@ -31,11 +31,11 @@ def artwork(a,kind):
     pos=next(i for i,v in enumerate(rows) if v["id"]==m["id"])
     chosen=rows[pos:pos+n][::-1]
     need(len(chosen)==n and all(v["allowed"] and v["text"] for v in chosen))
-    return {"image":kind,"items":[{"author":v["author"],"text":v["text"]} for v in chosen],"clear":True}
+    return {"image":kind,"items":[{"author":v["author"],"text":v["text"],"uid":v.get("uid",0),"date":v.get("date",0)} for v in chosen],"clear":True}
 
 def gold(a):return artwork(a,"gold")
 
-META={'id': 'gold', 'source': 'tiktokframe.plugin', 'name': 'Золотой комментарий', 'commands': '.f .f2 .f3 .f4', 'help': 'Ответьте .f или .f2–.f4 для нескольких сообщений. Изображение откроется в штатном подтверждении отправки.', 'menu': 'В золотую рамку', 'field': ''}
+META={'id': 'gold', 'source': 'tiktokframe.plugin', 'name': 'Золотой комментарий', 'commands': '.f .f2 .f3 .f4 .tiktokframe', 'help': 'Ответьте .f или .f2–.f4 для нескольких сообщений. Изображение откроется в штатном подтверждении отправки.', 'menu': 'В золотую рамку', 'field': ''}
 
 action=gold
 

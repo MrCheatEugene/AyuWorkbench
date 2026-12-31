@@ -115,24 +115,25 @@ public:
         captionLabel=label("Подпись",18,449,80,30);
         comment->setGeometry(100,439,432,58);
         comment->installEventFilter(this);
-        const S names[]={"Фото","Файл PNG","Стикер","Копировать","Сохранить","Поделиться"};
-        for(int i=0;i<6;++i){
-            auto btn=button(names[i],18+(i%3)*174,509+(i/3)*40,166,34,[this,i]{finish(i+1);});
-            if(i==0)btn->setStyleSheet(q("background:#1686ba;font-weight:600;"));
-            if(i<3&&settingsOnly)btn->setEnabled(false);
+        if(!settingsOnly){
+            const S names[]={"Фото","Файл PNG","Стикер","Копировать","Сохранить"};
+            for(int i=0;i<5;++i){
+                auto btn=button(names[i],18+(i%3)*174,509+(i/3)*40,166,34,[this,i]{finish(i+1);});
+                if(i==0)btn->setStyleSheet(q("background:#1686ba;font-weight:600;"));
+            }
         }
-        status=label("",18,591,514,30);
+        status=label("",18,settingsOnly?509:591,514,30);
         status->setStyleSheet(q("font:13px 'Segoe UI';color:#97b7d0;background:transparent;text-align:left;"));
         for(int i=0;i<int(pages.size());++i){
             tabs.push_back(button(pages[i],Left+(i%4)*90,15+(i/4)*34,86,30,[this,i]{if(collect()){page=i;rebuild();refresh();}}));
         }
         heading=label("",Left,121,356,28);
         heading->setStyleSheet(q("font:600 15px 'Segoe UI';text-align:left;background:transparent;color:#81d0fa;"));
-        button("Применить",Left,503,170,34,[this]{if(collect())refresh();});
+        button("Применить",Left,503,170,34,[this]{if(collect()){refresh();commit();}});
         button("Сохранить стиль",Left+178,503,178,34,[this]{save();});
         button("Импорт",Left,545,112,32,[this]{importConfig();});
         button("Экспорт",Left+119,545,112,32,[this]{exportConfig();});
-        button("Сбросить",Left+238,545,118,32,[this]{prefs=Config();rebuild();refresh();});
+        button("Сбросить",Left+238,545,118,32,[this]{prefs=Config();rebuild();refresh();commit();});
         button("Сбросить статистику",Left,585,192,30,[this]{stats(true);statistics();});
         button("Папка экспорта",Left+200,585,156,30,[this]{
             auto path=local(prefs["export_path"]);
@@ -250,16 +251,16 @@ private:
         }
         return true;
     }
+    void commit(){
+        if(!settingsOnly)return;
+        try{persist(prefs);status->setText(q("Сохранено"));}
+        catch(...){status->setText(q("Не удалось сохранить настройки."));}
+    }
     void save(){
         if(!collect())return;
         refresh();
-        auto path=folder();
-        fs::create_directories(path);
-        prefs.save(path/L"preferences.tmp");
-        if(!MoveFileExW((path/L"preferences.tmp").c_str(),(path/L"preferences.json").c_str(),MOVEFILE_REPLACE_EXISTING))
-            throw std::runtime_error("save");
-        config()=prefs;
-        status->setText(q("Настройки сохранены для следующих цитат"));
+        try{persist(prefs);status->setText(q("Настройки сохранены для следующих цитат"));}
+        catch(...){status->setText(q("Не удалось сохранить настройки."));}
     }
     void importConfig(){
         auto path=pick(L"Quotify+ (*.qtfp, *.json)\0*.qtfp;*.json\0\0");
@@ -269,6 +270,7 @@ private:
         prefs=candidate;
         rebuild();refresh();
         status->setText(q("Импортирован стиль. Пути к локальным файлам сохранены."));
+        commit();
     }
     void exportConfig(){
         if(!collect())return;
@@ -293,7 +295,7 @@ private:
             }
         }
         if(!prefs.set(o,value))return;
-        rebuild();refresh();
+        rebuild();refresh();commit();
     }
     void rebuild(){
         for(int i=0;i<int(tabs.size());++i)tabs[i]->setStyleSheet(q(
@@ -365,17 +367,9 @@ private:
             if(path.empty())throw std::runtime_error("image");
             status->setText(q("Сохранено в папку экспорта"));
             status->setToolTip(q(pathText(path)));
-        }else if(action==6){
-            auto path=output(frame,prefs);
-            if(path.empty())throw std::runtime_error("share");
-            if(!ShareQuote(GetActiveWindow(),path.c_str())){
-                status->setText(q("Системное меню недоступно. Файл сохранён в папку экспорта."));
-                return false;
-            }
-            status->setText(q("Открыто системное меню общего доступа"));
         }else{
-            if(!chat || chat->history()!=history || !chat->root->isVisible()){
-                status->setText(q("Чат изменился. Откройте цитату заново."));return false;
+            if(!chat || chat->history()!=history || !chat->root->isVisible() || !chat->field){
+                status->setText(q("Чат изменился или не поддерживает отправку. Откройте цитату заново."));return false;
             }
             auto caption=prefs.n("preview_hide_comment")?QString():comment->toPlainText();
             auto field=chat->field;
@@ -441,7 +435,8 @@ private:
 };
 void settings(){
     try{
-        auto host=QApplication::activeWindow();
+        QWidget *host=QApplication::activeWindow();
+        if(!host)for(auto w:QApplication::topLevelWidgets())if(w->isVisible()&&w->isWidgetType()){host=w;break;}
         auto ui=new Editor(host,nullptr,example(),true,false);
         ui->start(0);
     }catch(...){}
@@ -463,8 +458,41 @@ void open(Chat *chat,const J &recipe,const J &args){
     auto data=capture(chat,recipe);
     if(data.parts.empty()){chat->show("Цитата недоступна для этого сообщения.");return;}
     auto cmd=data.command;
-    auto ui=new Editor(chat->root->window(),chat,std::move(data),false,command,recipe);
-    if(ui->ready())try{stats(false,cmd);}catch(...){}
-    ui->start(config().n("after_gen_action"));
+    auto &prefs=config();
+    const int action=std::clamp(prefs.n("after_gen_action"),0,5);
+    if(action==0){
+        auto ui=new Editor(chat->root->window(),chat,std::move(data),false,command,recipe);
+        if(ui->ready())try{stats(false,cmd);}catch(...){}
+        ui->start(0);
+        return;
+    }
+    S error;
+    auto frame=render(data,prefs,error);
+    if(frame.isNull()){chat->show(error.empty()?"Не удалось создать цитату.":error);return;}
+    if(command)chat->replace({},false);
+    try{stats(false,cmd);}catch(...){}
+    if(action==4){
+        QGuiApplication::clipboard()->setImage(frame);
+        chat->show("Изображение скопировано");
+        return;
+    }
+    if(action==5){
+        auto path=output(frame,prefs);
+        chat->show(path.empty()?"Не удалось сохранить изображение в папку экспорта.":"Сохранено в папку экспорта");
+        return;
+    }
+    if(!chat->field){
+        QGuiApplication::clipboard()->setImage(frame);
+        chat->show("В этом чате нельзя отправить вложение. Цитата скопирована в буфер обмена.");
+        return;
+    }
+    const bool sticker=action==3;
+    const auto image=sticker?makeSticker(frame):frame;
+    const auto bytes=action==1?QByteArray():encoded(image,sticker);
+    if(action!=1&&bytes.isEmpty()){chat->show("Ошибка записи вложения.");return;}
+    const bool accepted=chat->modern
+        ?Sections::attach(chat->modern,image,bytes,action==1)
+        :Sections::attach(chat->legacy(),image,bytes,action==1);
+    if(!accepted)chat->show("Не удалось прикрепить изображение в этом чате.");
 }
 } // namespace Quote

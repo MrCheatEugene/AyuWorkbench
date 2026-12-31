@@ -33,9 +33,8 @@ probe="--probe" in sys.argv
 if probe:args.extend(["/DWB_PROBE","/Foprobe.obj"])
 (work/"chat.rsp").write_text("\n".join(args),encoding="utf-16")
 run("cl @chat.rsp")
-link='link /nologo /dll /opt:ref /out:AyuChatUI.dll chat.obj user32.lib shell32.lib winhttp.lib /def:../src/chat.def'
-run(r'cl /nologo /std:c++20 /utf-8 /EHsc /MT /O2 /DNOMINMAX /DUNICODE /D_UNICODE /DNDEBUG /c "'+str(src/"quote_share.cpp")+'"')
-link+=' quote_share.obj comdlg32.lib windowsapp.lib'
+run(r'rc /nologo /fo tiktokframe.res ..\src\assets\tiktokframe.rc')
+link='link /nologo /dll /opt:ref /out:AyuChatUI.dll chat.obj tiktokframe.res user32.lib shell32.lib winhttp.lib comdlg32.lib /def:../src/chat.def'
 if probe:link=link.replace("AyuChatUI.dll","probe.dll").replace("chat.obj","probe.obj")+" /export:wbProbe"
 log=run(link,link=True)
 (work/"link.log").write_text(log)

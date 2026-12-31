@@ -63,7 +63,7 @@ def quote_card(a):
             options["fragment"]=True
     return {"image":"quote","items":chosen,"options":options,"clear":True}
 
-META={'id': 'quote', 'source': 'ChatExport_2026-11-06/files/quotify_plus.plugin', 'name': 'Quotify+', 'commands': '.quote .quote2 .quote3 .q .qb .qa .qm .fq .fqb .fqa .fqm .qset .qstats', 'help': 'Ответьте .quote или .q [автор]. Свой текст — .fq текст | автор. .qb / .qa / .qm подставляют свой фон / аватар / оба. Настройки — .qset, статистика — .qstats.', 'menu': 'Создать цитату', 'field': ''}
+META={'id': 'quote', 'source': 'ChatExport_2026-11-06/files/quotify_plus.plugin', 'name': 'Quotify+', 'commands': '.quote .quote2 .quote3 .q .qb .qa .qm .fq .fqb .fqa .fqm .qset .qstats', 'help': 'Ответьте .quote или .q [автор]. Свой текст — .fq текст | автор. .qb / .qa / .qm подставляют свой фон / аватар / оба. Настройки — .qset, статистика — .qstats. По умолчанию цитата сразу прикрепляется как фото в штатном окне отправки Telegram.', 'menu': 'Создать цитату', 'field': ''}
 
 action=quote_card
 

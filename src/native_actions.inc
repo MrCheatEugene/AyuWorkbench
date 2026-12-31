@@ -183,7 +183,7 @@ J action(const S &id,const J &a){
         for(size_t i=pos+n;i>pos;--i){
             auto &row=rows.at(i-1);
             need(row.at("allowed").get<bool>()&&!get(row,"text").empty());
-            items.push_back({{"text",get(row,"text")},{"author",get(row,"author")}});
+            items.push_back({{"text",get(row,"text")},{"author",get(row,"author")},{"uid",row.value("uid",0LL)},{"date",row.value("date",0LL)}});
         }
         return {{"image",id},{"items",items},{"clear",true}};
     }

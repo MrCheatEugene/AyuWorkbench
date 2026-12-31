@@ -290,7 +290,7 @@ def artwork(a,kind):
     pos=next(i for i,v in enumerate(rows) if v["id"]==m["id"])
     chosen=rows[pos:pos+n][::-1]
     need(len(chosen)==n and all(v["allowed"] and v["text"] for v in chosen))
-    return {"image":kind,"items":[{"author":v["author"],"text":v["text"]} for v in chosen],"clear":True}
+    return {"image":kind,"items":[{"author":v["author"],"text":v["text"],"uid":v.get("uid",0),"date":v.get("date",0)} for v in chosen],"clear":True}
 
 def gold(a):return artwork(a,"gold")
 def quote_card(a):

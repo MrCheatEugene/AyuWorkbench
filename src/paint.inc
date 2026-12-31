@@ -79,7 +79,7 @@ void Chat::paint(QPaintEvent *event){
     }
 }
 
-QImage renderImage(const J &r){
+QImage renderImage(const J &r,History *history=nullptr){
     const auto kind=get(r,"image");
     QImage frame;
     auto canvas=[](int width,int height){return QImage(width,height,QImage::Format_ARGB32_Premultiplied);};
@@ -120,47 +120,19 @@ QImage renderImage(const J &r){
             y+=112;
         }
     } else {
-        const auto gold=kind=="gold";
-        auto records=r.at("items");
-        if(records.empty()||records.size()>4)return {};
-        const int width=1024;
-        QFont f=QApplication::font();f.setPixelSize(34);
-        QFontMetrics fm(f);
-        int height=100;
-        std::vector<int> sizes;
-        for(auto &row:records){
-            auto value=q(get(row,"text"));
-            int h=fm.boundingRect(QRect(0,0,850,5000),Qt::TextWrapAnywhere,value).height()+126;
-            if(h+height>5500)return {};
-            sizes.push_back(h);height+=h;
-        }
-        frame=canvas(width,height);
-        QPainter p(&frame);
-        p.setRenderHint(QPainter::Antialiasing);
-        QLinearGradient gradient(0,0,width,height);
-        gradient.setColorAt(0,gold?QColor(255,235,159):QColor(66,50,148));
-        gradient.setColorAt(.48,gold?QColor(160,94,15):QColor(27,50,78));
-        gradient.setColorAt(1,gold?QColor(255,214,105):QColor(8,137,128));
-        p.fillRect(frame.rect(),gradient);
-        p.setPen(Qt::NoPen);
-        p.setBrush(gold?QColor(31,24,17):QColor(17,26,44));
-        p.drawRoundedRect(frame.rect().adjusted(20,20,-20,-20),30,30);
-        int y=58,idx=0;
-        for(auto &row:records){
-            QFont name=f;name.setPixelSize(27);name.setBold(true);
-            p.setFont(name);p.setPen(gold?QColor(251,212,125):QColor(133,244,218));
-            p.drawText(QRect(84,y,856,50),Qt::AlignVCenter,q(get(row,"author")));
-            p.setFont(f);p.setPen(Qt::white);
-            p.drawText(QRect(84,y+63,850,sizes[idx]-77),Qt::TextWrapAnywhere,q(get(row,"text")));
-            y+=sizes[idx++];
-        }
+        return renderTikTokFrame(r,history);
     }
     return frame;
 }
 void Chat::image(const J &r){
-    auto frame=renderImage(r);
+    auto frame=renderImage(r,history());
     if(frame.isNull()){
         show(get(r,"image")=="frame"?"Сначала скопируйте снимок в буфер обмена.":"Выберите более короткую цитату.");
+        return;
+    }
+    if(!field){
+        QGuiApplication::clipboard()->setImage(frame);
+        show("В этом чате нельзя отправить вложение. Изображение скопировано в буфер обмена.");
         return;
     }
     QMimeData content;
