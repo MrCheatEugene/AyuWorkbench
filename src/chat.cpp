@@ -60,6 +60,7 @@
 #include "apiwrap.h"
 #include <QTextDocument>
 #include <QTextBlockFormat>
+#include <QTextCharFormat>
 #include <QDateTime>
 #include <QAbstractTextDocumentLayout>
 #include <QFontDatabase>

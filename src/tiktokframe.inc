@@ -91,9 +91,11 @@ QImage renderTikTokFrame(const J &r,History *history){
         QTextBlockFormat format;
         const int fontHeight=std::max(1,bodyMetrics.height());
         format.setLineHeight(int(std::lround(100.0*(fontHeight+lineSpacing)/fontHeight)),QTextBlockFormat::ProportionalHeight);
+        QTextCharFormat charFormat;
+        charFormat.setForeground(QColor(20,20,20));
         QTextCursor cursor(&doc);
         cursor.setBlockFormat(format);
-        cursor.insertText(text);
+        cursor.insertText(text,charFormat);
         doc.setTextWidth(colWidth);
         const int textH=int(std::ceil(doc.size().height()));
         const int timeReserved=timeText.isEmpty()?0:34;
