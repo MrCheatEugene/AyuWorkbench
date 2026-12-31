@@ -56,6 +56,8 @@ QImage renderTikTokFrame(const J &r,History *history){
     const auto &records=r.at("items");
     if(records.empty()||records.size()>4)return {};
     const int pad=40,avatarSize=110,gap=30,minCard=620,maxCard=1400,colWidth=760,lineSpacing=12;
+    auto &prefs=Quote::config();
+    const QColor cardColor(22,29,38);
     QFont nameFont=QApplication::font();nameFont.setPixelSize(30);nameFont.setBold(true);
     QFont bodyFont=QApplication::font();bodyFont.setPixelSize(38);bodyFont.setBold(true);
     QFont timeFont=QApplication::font();timeFont.setPixelSize(22);
@@ -77,26 +79,17 @@ QImage renderTikTokFrame(const J &r,History *history){
         const auto nameLine=nameMetrics.elidedText(name,Qt::ElideRight,colWidth);
         const int nameW=nameMetrics.horizontalAdvance(nameLine);
         const int nameH=std::max(32,nameMetrics.height());
-        int maxLine=0,paragraphStart=0;
-        for(int i=0;i<=text.size();++i){
-            if(i==text.size()||text[i]==QChar('\n')){
-                maxLine=std::max(maxLine,bodyMetrics.horizontalAdvance(text.mid(paragraphStart,i-paragraphStart)));
-                paragraphStart=i+1;
-            }
-        }
-        const int textW=std::min(colWidth,maxLine);
+        const int px=32;
         QTextDocument doc;
         doc.setDocumentMargin(0);
-        doc.setDefaultFont(bodyFont);
-        QTextBlockFormat format;
-        const int fontHeight=std::max(1,bodyMetrics.height());
-        format.setLineHeight(int(std::lround(100.0*(fontHeight+lineSpacing)/fontHeight)),QTextBlockFormat::ProportionalHeight);
-        QTextCharFormat charFormat;
-        charFormat.setForeground(QColor(20,20,20));
-        QTextCursor cursor(&doc);
-        cursor.setBlockFormat(format);
-        cursor.insertText(text,charFormat);
+        doc.setDefaultFont(Quote::font(prefs,px));
+        Quote::Part part;
+        part.text=str(text);
+        part.name=str(name);
+        const auto html="<div style='color:"+prefs["text_color_hex"]+";text-align:left;line-height:120%;'>"+Quote::markup(part,prefs,doc,px)+"</div>";
+        doc.setHtml(q(html));
         doc.setTextWidth(colWidth);
+        const int textW=std::min(colWidth,std::max(0,int(std::ceil(doc.idealWidth()))));
         const int textH=int(std::ceil(doc.size().height()));
         const int timeReserved=timeText.isEmpty()?0:34;
         const int blockH=std::max(avatarSize,nameH+16+textH+timeReserved)+pad/2;
@@ -105,12 +98,12 @@ QImage renderTikTokFrame(const J &r,History *history){
         Block block;
         block.height=blockH;block.width=blockW;
         block.image=QImage(blockW,blockH,QImage::Format_RGB32);
-        block.image.fill(Qt::white);
+        block.image.fill(cardColor);
         QPainter p(&block.image);
         p.setRenderHint(QPainter::Antialiasing);
         const int textX=pad+avatarSize+gap;
         p.setFont(nameFont);
-        p.setPen(QColor(120,120,120));
+        p.setPen(prefs.color("author_color_hex"));
         p.drawText(QPointF(textX,nameMetrics.ascent()),nameLine);
         p.save();
         p.translate(textX,nameH+16);
@@ -122,7 +115,7 @@ QImage renderTikTokFrame(const J &r,History *history){
             const int timeX=blockW-pad-timeW;
             const int timeY=blockH-timeReserved/2-timeMetrics.height()/2;
             p.setFont(timeFont);
-            p.setPen(QColor(170,170,170));
+            p.setPen(QColor(130,145,160));
             p.drawText(QPointF(timeX,timeY+timeMetrics.ascent()),timeText);
         }
         p.end();
@@ -143,12 +136,12 @@ QImage renderTikTokFrame(const J &r,History *history){
     const int cardW=count==1?blocks.front().width:std::max(minCard,std::min(maxWidth,maxCard));
     const int cardH=y;
     QImage card(cardW,cardH,QImage::Format_RGB32);
-    card.fill(Qt::white);
+    card.fill(cardColor);
     {
         QPainter p(&card);
         p.setRenderHint(QPainter::Antialiasing);
         if(count>1){
-            p.setPen(QPen(QColor(225,225,225),4));
+            p.setPen(QPen(QColor(60,74,90),4));
             const int threadX=pad+avatarSize/2;
             p.drawLine(threadX,pad+avatarSize/2,threadX,blocks.back().y+avatarSize/2);
         }
@@ -162,12 +155,12 @@ QImage renderTikTokFrame(const J &r,History *history){
     if(ratio>target*distortion){
         const int extra=std::max(0,int(cardW/(target*distortion))-cardH);
         padTop=extra/2;
-        QImage wider(cardW,cardH+extra,QImage::Format_RGB32);wider.fill(Qt::white);
+        QImage wider(cardW,cardH+extra,QImage::Format_RGB32);wider.fill(cardColor);
         QPainter p(&wider);p.drawImage(0,padTop,card);p.end();padded=wider;
     }else if(ratio<target/distortion){
         const int extra=std::max(0,int(cardH*target/distortion)-cardW);
         padLeft=extra/2;
-        QImage wider(cardW+extra,cardH,QImage::Format_RGB32);wider.fill(Qt::white);
+        QImage wider(cardW+extra,cardH,QImage::Format_RGB32);wider.fill(cardColor);
         QPainter p(&wider);p.drawImage(padLeft,0,card);p.end();padded=wider;
     }
     const double sx=double(innerW)/padded.width(),sy=double(innerH)/padded.height();
